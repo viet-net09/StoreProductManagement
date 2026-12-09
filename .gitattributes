@@ -1,0 +1,4 @@
+* text=auto
+StoreProductManagement/wwwroot/lib/** linguist-vendored
+*.min.js linguist-vendored
+*.min.css linguist-vendored

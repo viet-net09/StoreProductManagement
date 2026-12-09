@@ -1,0 +1,13 @@
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+.env
+appsettings.*.local.json
+.DS_Store
+Thumbs.db

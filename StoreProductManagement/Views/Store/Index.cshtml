@@ -1,0 +1,44 @@
+@model IEnumerable<StoreProductManagement.Models.Product>
+@{
+    ViewData["Title"] = "Storefront";
+    var categories = ViewBag.Categories as IEnumerable<StoreProductManagement.Models.Category> ?? Enumerable.Empty<StoreProductManagement.Models.Category>();
+    int? selectedId = ViewBag.SelectedCategoryId as int?;
+}
+
+<div class="row mt-3">
+    <div class="col-md-3 mb-4">
+        <h5 class="mb-3">Categories</h5>
+        <div class="list-group">
+            <a href="/" class="list-group-item list-group-item-action @(selectedId is null ? "active" : "")">All Products</a>
+            @foreach (var c in categories)
+            {
+                <a href="/Cate/@c.Id" class="list-group-item list-group-item-action @(selectedId == c.Id ? "active" : "")">@c.Name</a>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="row g-4">
+            @foreach (var p in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrWhiteSpace(p.Image))
+                        {
+                            <img src="@p.Image" alt="@p.Name" class="card-img-top" style="height: 180px; object-fit: cover;" />
+                        }
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title">@p.Name</h6>
+                            <p class="card-text mb-1 text-danger fw-semibold">@((p.SalePrice ?? p.Price).ToString("N0")) VND</p>
+                            @if (p.SalePrice.HasValue && p.SalePrice.Value > 0 && p.SalePrice.Value < p.Price)
+                            {
+                                <p class="card-text text-muted small mb-2"><del>@p.Price.ToString("N0") VND</del></p>
+                            }
+                            <a class="btn btn-sm btn-primary mt-auto" asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">View Detail</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

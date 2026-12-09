@@ -1,0 +1,63 @@
+@model IEnumerable<StoreProductManagement.Models.Product>
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Product Catalog Management</h2>
+    <a class="btn btn-primary" asp-controller="Product" asp-action="Create">+ Add Product</a>
+</div>
+
+<form asp-action="Index" asp-controller="Product" method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-md-4">
+        <label for="CateId" class="form-label">Filter by Category</label>
+        <select id="CateId" name="cateId" asp-items="ViewBag.CateId" class="form-select" onchange="this.form.submit()"></select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Filter</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Sale Price</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td class="fw-medium">@p.Name</td>
+                    <td>@(p.Category?.Name ?? "-")</td>
+                    <td>@p.Price.ToString("N0")</td>
+                    <td>@(p.SalePrice?.ToString("N0") ?? "-")</td>
+                    <td>
+                        <span class="badge @(p.Status == 1 ? "bg-success" : "bg-secondary")">
+                            @(p.Status == 1 ? "In Stock" : "Out of Stock")
+                        </span>
+                    </td>
+                    <td>@(p.CreatedDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-info" asp-action="Detail" asp-route-id="@p.Id">Detail</a>
+                        <a class="btn btn-sm btn-outline-warning" asp-action="Update" asp-route-id="@p.Id">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this product?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

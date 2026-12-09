@@ -1,0 +1,41 @@
+@model StoreProductManagement.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            @if (!string.IsNullOrWhiteSpace(Model.Image))
+            {
+                <img src="@Model.Image" alt="@Model.Name" class="card-img-top" style="max-height: 320px; object-fit: cover;" />
+            }
+            <div class="card-body">
+                <h3 class="card-title mb-2">@Model.Name</h3>
+                <p class="text-muted mb-3">Category: <strong>@(Model.Category?.Name ?? "N/A")</strong></p>
+
+                <dl class="row mb-3">
+                    <dt class="col-sm-4">Price</dt>
+                    <dd class="col-sm-8">@Model.Price.ToString("N0") VND</dd>
+
+                    <dt class="col-sm-4">Sale Price</dt>
+                    <dd class="col-sm-8 text-danger fw-semibold">@((Model.SalePrice ?? Model.Price).ToString("N0")) VND</dd>
+
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">@(Model.Status == 1 ? "In Stock" : "Out of Stock")</dd>
+
+                    <dt class="col-sm-4">Created Date</dt>
+                    <dd class="col-sm-8">@(Model.CreatedDate?.ToString("yyyy-MM-dd") ?? "-")</dd>
+
+                    <dt class="col-sm-4">Description</dt>
+                    <dd class="col-sm-8">@(Model.Description ?? "-")</dd>
+                </dl>
+
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary" asp-controller="Store" asp-action="Index">Back to Store</a>
+                    <a class="btn btn-warning" asp-controller="Product" asp-action="Update" asp-route-id="@Model.Id">Edit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
